@@ -1,0 +1,41 @@
+seed: 42
+device: cuda
+
+data:
+  train_csv: /path/to/train.csv
+  val_csv: /path/to/val.csv
+  test_csv: /path/to/test.csv
+  bytecode_column: bytecode
+  label_column: z_total
+  feature_columns: [feature1, feature2, feature3, feature4, feature5, feature6, feature7, feature8]
+  bool_feature_columns: [feature5, feature7, feature8]
+  max_chunks: 32
+  chunk_size: 512
+  vocab_size: 257
+
+model:
+  d_model: 256
+  n_head: 4
+  num_layers: 2
+  dropout: 0.1
+
+training:
+  batch_size: 24
+  eval_batch_size: 64
+  epochs: 20
+  lr: 5e-4
+  weight_decay: 1e-4
+  grad_clip: 0.5
+  lambda_aux: 0.1
+  lambda_feature: 0.01
+  output_dir: outputs
+  save_name: hobfnet.pth
+  num_workers: 2
+
+inference:
+  input_csv: /path/to/infer.csv
+  output_csv: /path/to/infer_pred.csv
+  output_score_column: z_total
+  checkpoint: /path/to/outputs/hobfnet.pth
+  batch_size: 200
+  num_workers: 2
